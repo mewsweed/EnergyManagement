@@ -17,6 +17,9 @@
 body{
           background: #f4f4f4;
 }
+a {
+          text-decoration: none;
+}
 .header{
           height: var(--height-header);
           display: flex;
@@ -24,19 +27,47 @@ body{
           align-items: center;
           border: 1px solid #000;
           background: var(--color-black);
-          padding: 0 1rem;
+          padding: 0 2rem;
 }
 .header h1 {
           color: var(--font-blue);
           font-size: 3rem;
           font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
+.header .nav ul{
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          list-style: none;
+}
+.header .nav ul li {
+          transition: all .2s ease-in-out;
+}
+.header .nav ul li:hover {
+          scale: 1.1;
+          transform: translateY(-5px);
+}
+.header .nav ul li a{
+          color: var(--font-blue);
+          font-size: 1.5rem;
+          padding: .75rem 1rem;
+          border-radius: 1rem;
+          transition: all 0.1s ease-in-out;
+          text-align: center;
+}
+.header .nav ul li a:hover {
+          color: var(--color-red);
+}
+
+
+
 .footer {
           padding: .5rem;
           display: flex;
           justify-content: space-between;
           align-items: start;
           height: var(--height-footer);
+          background: var(--color-black);
           border: 1px solid #000;
 }
 .footer ul{
@@ -47,31 +78,21 @@ body{
           list-style: none;
           margin: 0 .25rem;
 }
-.header .nav ul{
-          display: flex;
-          list-style: none;
-}
-.header .nav ul li{
-          margin: 0 .5rem;
-}
-.header .nav ul li a{
-          text-decoration: none;
-          padding: .5rem 1rem;
-          border-radius: .5rem;
-          border: 1px solid #000;
-}
+
 .container{
           background-size: contain;
           background-position: center;
           background-attachment: fixed;
           background-image: url(/pic/background.jpg);
-          height: calc(100vh - var(--height-header));
           display: flex;
           flex-direction: column;
           justify-content: start;
+          
+          min-height: calc(100vh - var(--height-footer));
 }
 .container h1{
           align-self: center;
+          height: fit-content;
           width: fit-content;
           margin: 2rem 0;
           background-color: #000000aa;
@@ -82,8 +103,14 @@ body{
           border-radius: 1rem;
 }
 .container .services {
+          margin: 2rem;
           display: flex;
+          flex-wrap: wrap;
+          gap: 2rem;
           justify-content: space-around;
+}
+.container .services a {
+          text-decoration: none;
 }
 .container .services .service {
           display: flex;
@@ -94,6 +121,7 @@ body{
           border-radius: 1rem;
           padding: 2rem;
           transition: all 0.2s ease-in-out;
+          border: 3px solid #00000000;
 }
 .container .services .service img{
           width: 200px;
@@ -111,54 +139,9 @@ body{
 }
 .container .services .service:hover {
           transform: translateY(-10px);
+          border: 3px dashed var(--color-red);
 }
 .container .services .service:hover img {
-          scale: 1.2;
+          scale: 1.1;
           transform: translateY(-10px);
 }         
-.card-container {
-  position: relative;
-  width: 300px;
-  height: 200px;
-  background-color: #000000aa; /* สีพื้นหลังของการ์ด */
-  border-radius: 10px;
-  overflow: hidden; 
-  color: #fff;
-  font-family: sans-serif;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-}
-
-.card-content {
-  position: relative;
-  z-index: 2; /* ทำให้เนื้อหาอยู่ด้านหน้าเส้นขอบ */
-  height: auto;
-  margin: 20px;
-  background-color: #00DFFF;
-}
-
-/* สร้างเส้นขอบที่หมุนได้ */
-.card-border {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%); /* จัดให้อยู่ตรงกลาง */
-  width: 200%;
-  height: 200%;
-  background: conic-gradient(
-    transparent 180deg,
-    transparent 180deg,
-    red 180deg,
-    blue 360deg
-  );
-  animation: rotateBorder 4s linear infinite; /* ใช้ animation ที่จะสร้างขึ้น */
-  z-index: 1; /* ให้อยู่ด้านหลังเนื้อหา */
-}
-
-@keyframes rotateBorder {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
